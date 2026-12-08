@@ -1,0 +1,940 @@
+.settings-container {
+  padding: 1.5rem;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.settings-header {
+  margin-bottom: 1.5rem;
+}
+
+.settings-header h1 {
+  margin: 0 0 0.3rem 0;
+  color: #374151;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.settings-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.settings-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  color: #64748b;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f1f5f9;
+  border-top: 3px solid #374151;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.8rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  color: #374151;
+  background: #f8fafc;
+}
+
+.tab-button.active {
+  color: #374151;
+  border-bottom-color: #374151;
+}
+
+.settings-content {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.section-header h2 {
+  margin: 0 0 0.3rem 0;
+  color: #374151;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.section-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.current-user-info {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.current-role {
+  color: #0369a1;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.permission-info {
+  color: #0284c7;
+  font-size: 0.8rem;
+}
+
+/* Users Section */
+
+/* User View Toggle */
+.user-view-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.toggle-btn:hover {
+  background: #f9fafb;
+  color: #374151;
+  border-color: #9ca3af;
+}
+
+.toggle-btn.active {
+  background: #003366;
+  color: white;
+  border-color: #003366;
+  font-weight: 600;
+}
+
+.toggle-btn.active:hover {
+  background: #002244;
+  border-color: #002244;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem 0;
+  color: #374151;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  max-width: 300px;
+}
+
+.users-table-container {
+  overflow-x: auto;
+  max-width: 1100px; /* Further increased to accommodate side-by-side buttons */
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem; /* Smaller font for compact look */
+}
+
+.users-table th {
+  background: #f8fafc;
+  padding: 0.5rem 0.6rem; /* Reduced padding */
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.8rem; /* Smaller header text */
+}
+
+.users-table td {
+  padding: 0.5rem 0.6rem; /* Reduced padding */
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-size: 0.8rem; /* Smaller cell text */
+}
+
+/* Actions column specific styling */
+.users-table th:nth-child(5), /* Actions header */
+.users-table td:nth-child(5) { /* Actions cell */
+  width: 220px;
+  min-width: 220px;
+  padding: 0.5rem 0.8rem; /* More padding for action buttons */
+}
+
+.user-row:hover {
+  background: #f8fafc;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.user-avatar {
+  width: 28px; /* Smaller avatar */
+  height: 28px;
+  border-radius: 50%;
+  background: #374151;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75rem; /* Smaller text */
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #374151;
+}
+
+.user-username {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+/* Role Text - Plain text without background */
+.role-text {
+  color: #374151;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.role-edit-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.role-select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  background: white;
+  min-width: 120px;
+}
+
+.role-confirm-buttons {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.confirm-btn {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  transition: background-color 0.2s ease;
+}
+
+.confirm-btn:hover {
+  background: #4b5563;
+}
+
+.cancel-btn {
+  background: #9ca3af;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  transition: background-color 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: #6b7280;
+}
+
+/* Status with colored dot */
+.status-with-dot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: #10b981;
+}
+
+.status-dot.inactive {
+  background: #ef4444;
+}
+
+.status-text {
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem; /* Increased gap for better spacing */
+  flex-wrap: nowrap; /* Prevent buttons from wrapping to new lines */
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Icon-only action buttons */
+.action-btn.icon-only {
+  padding: 0.4rem;
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.action-btn {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 0.8rem; /* Increased padding for better button size */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem; /* Increased gap between icon and text */
+  font-size: 0.75rem; /* Slightly larger text */
+  font-weight: 500;
+  white-space: nowrap;
+  min-width: fit-content; /* Ensure button fits content */
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-permission {
+  color: #9ca3af;
+  font-size: 0.7rem;
+  font-style: italic;
+}
+
+.self-user {
+  color: #6b7280;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: #f3f4f6;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+}
+
+.edit-btn {
+  background: #003366; /* Dark navy blue */
+  color: white;
+  border-color: #003366;
+  min-width: 70px; /* Ensure adequate width */
+}
+
+.edit-btn:hover {
+  background: white; /* White background on hover */
+  color: #003366; /* Navy text on hover */
+  border-color: #003366;
+}
+
+.cancel-btn {
+  color: #6b7280;
+  min-width: 80px; /* Ensure adequate width for "Cancel" text */
+}
+
+.cancel-btn:hover {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.activate-btn {
+  background: #6b7280;
+  color: white;
+  border-color: #6b7280;
+  min-width: 90px; /* Ensure adequate width for "Activate" text */
+}
+
+.activate-btn:hover {
+  background: #4b5563;
+  border-color: #4b5563;
+}
+
+.deactivate-btn {
+  background: #003366; /* Dark navy blue */
+  color: white;
+  border-color: #003366;
+  min-width: 100px; /* Ensure adequate width for "Deactivate" text */
+}
+
+.deactivate-btn:hover {
+  background: white; /* White background on hover */
+  color: #003366; /* Navy text on hover */
+  border-color: #003366;
+}
+
+/* Responsive design for very small screens */
+@media (max-width: 480px) {
+  .action-buttons {
+    flex-wrap: wrap; /* Allow wrapping only on very small screens */
+    gap: 0.3rem;
+  }
+
+  .users-table th:nth-child(5),
+  .users-table td:nth-child(5) {
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .action-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.7rem;
+  }
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .settings-container {
+    padding: 1rem;
+  }
+  
+  .settings-tabs {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .tab-button {
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    justify-content: flex-start;
+  }
+  
+  .tab-button.active {
+    border-left-color: #374151;
+    border-bottom-color: transparent;
+  }
+  
+  .users-table-container {
+    overflow-x: scroll;
+  }
+
+  .permission-notice {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .notice-icon {
+    font-size: 20px;
+    align-self: flex-start;
+  }
+
+  .user-view-toggle {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .toggle-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .empty-state {
+    padding: 2rem 1rem;
+  }
+
+  .empty-state-icon {
+    font-size: 2.5rem;
+  }
+}
+
+/* Permission Notice Styles */
+.permission-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.notice-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.notice-content h3 {
+  margin: 0 0 8px 0;
+  color: #92400e;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notice-content p {
+  margin: 0 0 8px 0;
+  color: #92400e;
+  line-height: 1.5;
+}
+
+.notice-content p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-content strong {
+  font-weight: 600;
+}
+
+/* Registration Section Styles */
+.registration-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.create-user-intro {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 12px;
+  border: 2px dashed #cbd5e1;
+  margin: 1rem 0;
+}
+
+.intro-content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.intro-icon {
+  color: #00264d;
+  margin-bottom: 1rem;
+}
+
+.create-user-intro h4 {
+  color: #374151;
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.create-user-intro p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.feature-list li {
+  color: #374151;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.create-user-btn {
+  background: #00264d;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  margin-top: 0.75rem;
+  height: 36px;
+}
+
+.create-user-btn:hover {
+  background: #003366;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 38, 77, 0.3);
+}
+
+.create-user-form-container {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin: 0.75rem 0;
+  border: 1px solid #e2e8f0;
+}
+
+.create-user-form {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure label visibility with high specificity */
+.create-user-form .form-group label,
+.create-user-form-container .form-group label {
+  color: #000000 !important;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  text-shadow: none;
+  opacity: 1;
+}
+
+.required {
+  color: #dc2626;
+}
+
+/* Compact form inputs with better visibility */
+.create-user-form .form-group input,
+.create-user-form .form-group select,
+.create-user-form-container .form-group input,
+.create-user-form-container .form-group select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: border-color 0.2s ease;
+  background: white;
+  height: 36px;
+  line-height: 1.2;
+}
+
+.create-user-form .form-group input:focus,
+.create-user-form .form-group select:focus,
+.create-user-form-container .form-group input:focus,
+.create-user-form-container .form-group select:focus {
+  outline: none;
+  border-color: #00264d;
+  box-shadow: 0 0 0 2px rgba(0, 38, 77, 0.1);
+}
+
+.create-user-form .form-group input:disabled,
+.create-user-form .form-group select:disabled,
+.create-user-form-container .form-group input:disabled,
+.create-user-form-container .form-group select:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Compact form help text */
+.create-user-form .form-help,
+.create-user-form-container .form-help {
+  color: #64748b;
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* Compact form actions */
+.create-user-form .form-actions,
+.create-user-form-container .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #00264d;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #003366;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 38, 77, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Compact button styling for user registration form */
+.create-user-form .btn-secondary,
+.create-user-form-container .btn-secondary {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  height: 36px;
+  border-radius: 4px;
+}
+
+.create-user-form .btn-primary,
+.create-user-form-container .btn-primary {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  height: 36px;
+  border-radius: 4px;
+  gap: 0.4rem;
+}
+
+/* Additional compact styling and label visibility fixes */
+.create-user-form-container label,
+.create-user-form label,
+.registration-section label,
+.settings-content .create-user-form-container label,
+.settings-content .create-user-form label,
+.settings-container .create-user-form-container label,
+.settings-container .create-user-form label {
+  color: #000000 !important;
+  font-weight: 600 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Ensure form container is compact */
+.create-user-form-container {
+  max-width: 650px;
+  margin: 0.5rem auto;
+}
+
+/* Make the entire form more compact */
+.create-user-form .form-row:last-child {
+  margin-bottom: 0.75rem;
+}
+
+/* Responsive Design for Registration */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .create-user-intro {
+    padding: 1.25rem;
+  }
+
+  .create-user-form-container {
+    padding: 1rem;
+    margin: 0.5rem 0;
+  }
+
+  .create-user-form .btn-primary,
+  .create-user-form .btn-secondary,
+  .create-user-form-container .btn-primary,
+  .create-user-form-container .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Final fallback to ensure label visibility - highest specificity */
+.settings-container .settings-content .create-user-form-container .create-user-form .form-group label,
+.settings-container .settings-content .create-user-form-container .form-group label {
+  color: #000000 !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  margin-bottom: 0.3rem !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Ensure required asterisk is visible */
+.settings-container .settings-content .create-user-form-container .required,
+.settings-container .settings-content .create-user-form .required {
+  color: #dc2626 !important;
+  font-weight: bold !important;
+}

@@ -1,0 +1,115 @@
+.category-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.category-select {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.category-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.category-select:disabled {
+  background: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.category-select.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.select-icon {
+  position: absolute;
+  right: 0.75rem;
+  color: #6b7280;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.category-select:focus + .select-icon {
+  transform: rotate(180deg);
+}
+
+.category-select:disabled + .select-icon {
+  opacity: 0.5;
+}
+
+.error-message {
+  margin-top: 0.5rem;
+  color: #ef4444;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.category-description {
+  margin-top: 0.5rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Compact variant */
+.category-dropdown.compact .category-select {
+  padding: 0.5rem 2rem 0.5rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.category-dropdown.compact .select-icon {
+  right: 0.5rem;
+}
+
+/* Small variant */
+.category-dropdown.small .category-select {
+  padding: 0.4rem 1.8rem 0.4rem 0.4rem;
+  font-size: 0.75rem;
+}
+
+.category-dropdown.small .select-icon {
+  right: 0.4rem;
+  width: 14px;
+  height: 14px;
+}
+
+/* Full width variant */
+.category-dropdown.full-width {
+  width: 100%;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .category-select {
+    padding: 0.6rem 2.2rem 0.6rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  
+  .select-icon {
+    right: 0.6rem;
+  }
+}

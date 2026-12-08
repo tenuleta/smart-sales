@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <!-- Yellow T -->
+  <rect x="88" y="185" width="95" height="25" rx="12" fill="#FFD700"/>
+  <rect x="125" y="210" width="20" height="130" rx="10" fill="#FFD700"/>
+  
+  <!-- Blue curved line -->
+  <path d="M 154 248 Q 200 248 230 278" stroke="#4A90E2" stroke-width="15" fill="none" stroke-linecap="round"/>
+  
+  <!-- Blue pen/brush tip -->
+  <ellipse cx="255" cy="248" rx="8" ry="15" fill="#4A90E2" transform="rotate(45 255 248)"/>
+  <path d="M 270 255 Q 285 250 290 265 Q 285 280 270 275 Q 275 265 270 255" fill="#4A90E2"/>
+</svg>

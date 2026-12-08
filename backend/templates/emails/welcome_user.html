@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Smart Sales</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .email-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #00264d;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00264d;
+            margin-bottom: 10px;
+        }
+        .welcome-title {
+            color: #00264d;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .user-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #00264d;
+        }
+        .user-info h3 {
+            color: #00264d;
+            margin-top: 0;
+        }
+        .credentials {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid #bee5eb;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+        .role-admin {
+            background-color: #dc3545;
+            color: white;
+        }
+        .role-manager {
+            background-color: #007bff;
+            color: white;
+        }
+        .role-salesperson {
+            background-color: #28a745;
+            color: white;
+        }
+        .login-button {
+            display: inline-block;
+            background-color: #00264d;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .login-button:hover {
+            background-color: #003366;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        .security-note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .security-note strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="logo">Smart Sales</div>
+            <p>Sales Management System</p>
+        </div>
+
+        <h1 class="welcome-title">Welcome to Smart Sales!</h1>
+
+        <p>Hello <strong>{{ user.first_name }} {{ user.last_name }}</strong>,</p>
+
+        <p>Your account has been successfully created by <strong>{{ created_by.first_name }} {{ created_by.last_name }}</strong>. You now have access to the Smart Sales system with the following details:</p>
+
+        <div class="user-info">
+            <h3>Your Account Information</h3>
+            <p><strong>Full Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Role:</strong> <span class="role-badge role-{{ role.name }}">{{ role.display_name }}</span></p>
+        </div>
+
+        <div class="credentials">
+            <h3>Login Credentials</h3>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Temporary Password:</strong> {{ password }}</p>
+        </div>
+
+        <div class="security-note">
+            <strong>Important Security Notice:</strong>
+            <p>For security reasons, please change your password immediately after your first login. This temporary password should not be shared with anyone.</p>
+        </div>
+
+        <p>You can access the Smart Sales system using the button below:</p>
+
+        <div style="text-align: center;">
+            <a href="http://localhost:3000/login" class="login-button">Login to Smart Sales</a>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>What you can do with your {{ role.display_name }} account:</h3>
+            {% if role.name == 'admin' %}
+            <ul>
+                <li>Manage all users and assign roles</li>
+                <li>Access all sales data and reports</li>
+                <li>Manage products and inventory</li>
+                <li>Configure system settings</li>
+                <li>View comprehensive analytics and forecasts</li>
+            </ul>
+            {% elif role.name == 'manager' %}
+            <ul>
+                <li>Manage salesperson users</li>
+                <li>Access sales reports and analytics</li>
+                <li>Manage products and inventory</li>
+                <li>Create and manage sales</li>
+                <li>View performance metrics</li>
+            </ul>
+            {% elif role.name == 'salesperson' %}
+            <ul>
+                <li>Create and manage sales</li>
+                <li>Manage customer information</li>
+                <li>View product catalog</li>
+                <li>Track your sales performance</li>
+                <li>Access basic reports</li>
+            </ul>
+            {% endif %}
+        </div>
+
+        <p>If you have any questions or need assistance, please contact your system administrator.</p>
+
+        <p>Best regards,<br>
+        The Smart Sales Team</p>
+
+        <div class="footer">
+            <p>This is an automated message. Please do not reply to this email.</p>
+            <p>&copy; 2024 Smart Sales. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
